@@ -1,0 +1,1779 @@
+# C-programming 
+1.Compile and Execute the C program to calculate Arithmetic Operators Functions such as Pow(x,n), Add(x,n), Sub(x,n), Mul(x,n), Div(x,n), where x and n are the two operands.  Get the input and choice from the user.
+Sample Input:
+X = 2
+N = 4
+Choice : 2
+Sample Output:
+Add(X,N) = 6
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double x, n;
+    int choice;
+
+    printf("Enter X: ");
+    scanf("%lf", &x);
+
+    printf("Enter N: ");
+    scanf("%lf", &n);
+
+    printf("\nChoose Operation:\n");
+    printf("1. Pow(X, N)\n");
+    printf("2. Add(X, N)\n");
+    printf("3. Sub(X, N)\n");
+    printf("4. Mul(X, N)\n");
+    printf("5. Div(X, N)\n");
+    printf("Enter choice (1-5): ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Pow(X, N) = %.2lf\n", pow(x, n));
+            break;
+        case 2:
+            printf("Add(X, N) = %.2lf\n", x + n);
+            break;
+        case 3:
+            printf("Sub(X, N) = %.2lf\n", x - n);
+            break;
+        case 4:
+            printf("Mul(X, N) = %.2lf\n", x * n);
+            break;
+        case 5:
+            if (n == 0) {
+                printf("Div(X, N) = Undefined (division by zero)\n");
+            } else {
+                printf("Div(X, N) = %.2lf\n", x / n);
+            }
+            break;
+        default:
+            printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
+
+2.Compile and Execute the C program to change all the digits of a number to bring the digit at the last position to the first position and vice-versa using loop. Get the input from user.
+Sample Input:
+Number: 14567
+Sample Output:
+Reverse Number: 76541
+
+#include <stdio.h>
+
+int main() {
+    long long num, rev = 0;
+
+    printf("Number: ");
+    scanf("%lld", &num);
+
+    long long temp = num;
+
+    while (temp != 0) {
+        int digit = temp % 10;       // extract last digit
+        rev = rev * 10 + digit;      // build reversed number
+        temp /= 10;                  // remove last digit
+    }
+
+    printf("Reverse Number: %lld\n", rev);
+
+    return 0;
+}
+
+3.Compile and Execute the C program to find the Factorial of a positive integer (number) is the sum of multiplication of all the integers smaller than that positive integer. N! is denoted as factorial of N. For example, factorial of 5 is 5 * 4 * 3 * 2 * 1 which equals to 120.
+
+Sample Input:
+N = 5
+Sample Output:
+120 
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    long long fact = 1;
+
+    printf("N = ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        fact *= i;
+    }
+
+    printf("%lld\n", fact);
+
+    return 0;
+}
+
+4.Suppose the number to be check is 6: The user has provided one number that is ‘6’, now we have to think and calculate by which other numbers we can divide ‘6’ and get the remainder as ‘0’. If the remainder is zero, then we can say that ‘6’ is divisible by that number and we can take this number into consideration to get the sum by using some more other numbers. Compile and execute the above C program.
+Sample Input:
+Given Number: 6
+
+Sample Output:
+Its a Perfect Number 
+
+#include <stdio.h>
+
+int main() {
+    int num, sum = 0;
+
+    printf("Given Number: ");
+    scanf("%d", &num);
+
+    // find all proper divisors
+    for (int i = 1; i <= num / 2; i++) {
+        if (num % i == 0) {
+            sum += i;
+        }
+    }
+
+    if (sum == num)
+        printf("Its a Perfect Number\n");
+    else
+        printf("Its Not a Perfect Number\n");
+
+    return 0;
+}
+
+5.Compile and Execute the C program were the user to enter an integer to compute the square, cube of the given decimal number using standard method.
+
+Sample Input:
+Given Number: 0.6
+
+Sample Output:
+Square Number: 0.36
+Cube Number:0.216 
+
+#include <stdio.h>
+
+int main() {
+    double num, square, cube;
+
+    printf("Given Number: ");
+    scanf("%lf", &num);
+
+    square = num * num;          // square
+    cube = num * num * num;      // cube
+
+    printf("Square Number: %.3lf\n", square);
+    printf("Cube Number: %.3lf\n", cube);
+
+    return 0;
+}
+
+6.Compile and Execute the C program to find whether the person is eligible for vote or not. And if that particular person is not eligible, then print how many years are left to be eligible.
+
+Sample Input:
+ Enter your age: 7
+
+ #include <stdio.h>
+
+int main() {
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+
+    if (age >= 18) {
+        printf("You are eligible to vote.\n");
+    } else {
+        int years_left = 18 - age;
+        printf("You are not eligible to vote.\n");
+        printf("You have %d year(s) left to be eligible.\n", years_left);
+    }
+
+    return 0;
+}
+
+7.Compile and Execute the C program to check whether the number divisible by 2, then print the given number even otherwise odd. Check and display the output on the screen.
+
+Sample Input:
+Enter the number : 6561
+
+Sample Output:
+The given number is odd
+
+#include <stdio.h>
+
+int main() {
+    int num;
+
+    printf("Enter the number : ");
+    scanf("%d", &num);
+
+    if (num % 2 == 0)
+        printf("The given number is even\n");
+    else
+        printf("The given number is odd\n");
+
+    return 0;
+}
+
+8.Compile and Execute the C program to print numbers from P to Q but except  
+            the digit R using continue statement. Check and display the output on the screen.
+Sample Input:
+P = 60
+Q = 70
+R = 3
+
+Sample Output:
+Numbers are = 60, 61, 62, 64, 65, 66, 67, 68, 69, 70
+
+#include <stdio.h>
+
+int main() {
+    int P, Q, R;
+
+    printf("P = ");
+    scanf("%d", &P);
+
+    printf("Q = ");
+    scanf("%d", &Q);
+
+    printf("R = ");
+    scanf("%d", &R);
+
+    printf("Numbers are = ");
+
+    for (int i = P; i <= Q; i++) {
+
+        int temp = i;
+        int skip = 0;
+
+        // check if number contains digit R
+        while (temp != 0) {
+            if (temp % 10 == R) {
+                skip = 1;
+                break;
+            }
+            temp /= 10;
+        }
+
+        if (skip)
+            continue;
+
+        printf("%d", i);
+
+        if (i < Q)
+            printf(", ");
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+9.Write a program to print the following pattern. Get the number of rows from the user.
+Sample input:
+Number of Rows: 5
+Sample output:
+           	  1
+            2  1
+           3  2  1
+         4  3  2  1
+       5  4  3  2  1
+
+#include <stdio.h>
+
+int main() {
+    int rows;
+
+    printf("Number of Rows: ");
+    scanf("%d", &rows);
+
+    for (int i = 1; i <= rows; i++) {
+
+        // print leading spaces
+        for (int s = 1; s <= rows - i; s++) {
+            printf("  ");
+        }
+
+        // print numbers from i down to 1
+        for (int j = i; j >= 1; j--) {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+10.Write a program to print the below pattern.
+Sample Input:
+Number of line: 4
+Sample output:
+1
+2  2
+3   3  3
+4  4  4  4
+
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Number of line: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+
+        // print i repeated i times
+        for (int j = 1; j <= i; j++) {
+            printf("%d ", i);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+11.Compile and Execute the C program to print the multiplication table of number m up to n.
+Sample Input:
+M = 4
+N = 5
+Sample Output:
+1x4=4
+2x4=8
+3x4=12
+4x4=16
+5x4=20
+
+#include <stdio.h>
+
+int main() {
+    int m, n;
+
+    printf("M = ");
+    scanf("%d", &m);
+
+    printf("N = ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        printf("%d x %d = %d\n", i, m, i * m);
+    }
+
+    return 0;
+}
+
+12.Write a program to find the number of composite numbers in an array of elements
+           Sample Input;:
+Array of elements = {16, 18, 27, 16, 23, 21, 19}
+Sample Output:
+Number of Composite Numbers = 5
+
+#include <stdio.h>
+
+int isComposite(int n) {
+    if (n <= 1) return 0;       // 0 and 1 are neither prime nor composite
+    int count = 0;
+    for (int i = 2; i <= n/2; i++) {
+        if (n % i == 0) {
+            return 1;          // composite
+        }
+    }
+    return 0;                  // prime
+}
+
+int main() {
+    int arr[] = {16, 18, 27, 16, 23, 21, 19};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int compositeCount = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (isComposite(arr[i]))
+            compositeCount++;
+    }
+
+    printf("Number of Composite Numbers = %d\n", compositeCount);
+
+    return 0;
+}
+
+13.Write a program to print the number of negative numbers in an array of numbers
+Sample Input;
+Array of elements = {16, -18, 27, -16, 23, -21, 19}
+Sample Output:
+Number of negative numbers in Array elements = 3 
+
+#include <stdio.h>
+
+int main() {
+    int arr[] = {16, -18, 27, -16, 23, -21, 19};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int negativeCount = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (arr[i] < 0) {
+            negativeCount++;
+        }
+    }
+
+    printf("Number of negative numbers in Array elements = %d\n", negativeCount);
+
+    return 0;
+}
+
+14.Write a program to reverse an array
+Sample Input;
+Array of elements = {16, 18, 27, 16, 23, 21, 19}
+Sample Output:
+Reverse Array elements = {19, 21 23, 16, 27, 18, 16} 
+
+#include <stdio.h>
+
+int main() {
+    int arr[] = {16, 18, 27, 16, 23, 21, 19};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    // reverse in-place
+    for (int i = 0; i < size / 2; i++) {
+        int temp = arr[i];
+        arr[i] = arr[size - 1 - i];
+        arr[size - 1 - i] = temp;
+    }
+
+    printf("Reverse Array elements = {");
+    for (int i = 0; i < size; i++) {
+        printf("%d", arr[i]);
+        if (i != size - 1) printf(", ");
+    }
+    printf("}\n");
+
+    return 0;
+}
+
+15.The transpose of a matrix is found by interchanging its rows into columns or columns into rows. Write a program to find the Transpose of a given Matrix.
+Sample input:
+1  2
+5  3
+Output:
+1 5
+2 3
+
+#include <stdio.h>
+
+int main() {
+    int rows, cols;
+
+    // For general matrix (not only 2x2)
+    printf("Enter number of rows: ");
+    scanf("%d", &rows);
+
+    printf("Enter number of columns: ");
+    scanf("%d", &cols);
+
+    int matrix[10][10], transpose[10][10];
+
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // find transpose
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            transpose[j][i] = matrix[i][j];
+        }
+    }
+
+    printf("Transpose of the Matrix:\n");
+    for (int i = 0; i < cols; i++) {
+        for (int j = 0; j < rows; j++) {
+            printf("%d ", transpose[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+16.Program to remove duplicates from the sorted array
+Sample Input:
+rray = {15, 14, 25, 14, 32, 14, 31}
+Sample Output:
+ed Array = {14, 15, 25, 31, 32}
+
+#include <stdio.h>
+
+int main() {
+    int arr[] = {15, 14, 25, 14, 32, 14, 31};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    // Step 1: Sort the array (simple bubble sort)
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    // Step 2: Remove duplicates
+    int unique[size];
+    int index = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (i == 0 || arr[i] != arr[i - 1]) {
+            unique[index++] = arr[i];
+        }
+    }
+
+    printf("Sorted Array = {");
+    for (int i = 0; i < index; i++) {
+        printf("%d", unique[i]);
+        if (i != index - 1) printf(", ");
+    }
+    printf("}\n");
+
+    return 0;
+}
+
+17.Write a program to search the given element and display its position in a linear array.
+Sample Input;:
+Array of elements = {16, 18, 27, 16, 23, 21, 19}
+Element to search = 23
+Sample Output:
+Given element 23 is found at 5 th position
+
+#include <stdio.h>
+
+int main() {
+    int arr[] = {16, 18, 27, 16, 23, 21, 19};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int element, position = -1;
+
+    printf("Element to search = ");
+    scanf("%d", &element);
+
+    for (int i = 0; i < size; i++) {
+        if (arr[i] == element) {
+            position = i + 1;   // 1-based
+            break;
+        }
+    }
+
+    if (position != -1)
+        printf("Given element %d is found at %d th position\n", element, position);
+    else
+        printf("Given element %d is not found in the array\n", element);
+
+    return 0;
+}
+
+18.Write a program in C to add two numbers using pointers. 
+ Test Data :
+Input the first number : 5
+Input the second number : 6
+Expected Output :
+The sum of the entered numbers is : 11 
+
+#include <stdio.h>
+
+int main() {
+    int a, b, sum;
+    int *p1, *p2;
+
+    printf("Input the first number : ");
+    scanf("%d", &a);
+
+    printf("Input the second number : ");
+    scanf("%d", &b);
+
+    p1 = &a;
+    p2 = &b;
+
+    sum = *p1 + *p2;
+
+    printf("The sum of the entered numbers is : %d\n", sum);
+
+    return 0;
+}
+
+19.Write a program in C to find the maximum number between two numbers using a pointer. 
+ Test Data :
+Input the first number : 5
+Input the second number : 6
+Expected Output :
+a.is the maximum number.  
+
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    int *p1, *p2;
+
+    printf("Input the first number : ");
+    scanf("%d", &a);
+
+    printf("Input the second number : ");
+    scanf("%d", &b);
+
+    p1 = &a;
+    p2 = &b;
+
+    if (*p1 > *p2)
+        printf("%d is the maximum number.\n", *p1);
+    else
+        printf("%d is the maximum number.\n", *p2);
+
+    return 0;
+}
+
+20.Write a program in C to find the largest element using Dynamic Memory Allocation. 
+Test Data :
+Input total number of elements(1 to 100): 5
+Number 1: 5
+Number 2: 7
+Number 3: 2
+Number 4: 9
+Number 5: 8
+Expected Output :
+The Largest element is :  9.00 
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n;
+    float *arr;
+    float max;
+
+    printf("Input total number of elements(1 to 100): ");
+    scanf("%d", &n);
+
+    arr = (float*) malloc(n * sizeof(float));
+
+    if (arr == NULL) {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    // input elements
+    for (int i = 0; i < n; i++) {
+        printf("Number %d: ", i + 1);
+        scanf("%f", &arr[i]);
+    }
+
+    // find maximum
+    max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max)
+            max = arr[i];
+    }
+
+    printf("The Largest element is : %.2f\n", max);
+
+    free(arr);
+    return 0;
+}
+
+21.Write a program in C to Calculate the length of the string using a pointer 
+Test Data :
+Input a string : SAVEETHA
+Expected Output :
+            The length of the given string saveetha is : 8 
+
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    char *p;
+    int length = 0;
+
+    printf("Input a string : ");
+    scanf("%s", str);
+
+    p = str;
+
+    while (*p != '\0') {
+        length++;
+        p++;
+    }
+
+    printf("The length of the given string %s is : %d\n", str, length);
+
+    return 0;
+}
+
+22.Write a program in C to compute the sum of all elements in an array using pointers.  
+        Test Data :
+         Input the number of elements to store in the array (max 10) : 5
+         Input 5 number of elements in the array :
+          element - 1 : 2
+          element - 2 : 3
+            element - 3 : 4
+            element - 4 : 5
+            element - 5 : 6
+  	Expected Output :
+            The sum of array is : 20 
+
+#include <stdio.h>
+
+int main() {
+    int n, arr[10];
+    int *p;
+    int sum = 0;
+
+    printf("Input the number of elements to store in the array (max 10) : ");
+    scanf("%d", &n);
+
+    printf("Input %d number of elements in the array :\n", n);
+
+    for (int i = 0; i < n; i++) {
+        printf("element - %d : ", i + 1);
+        scanf("%d", &arr[i]);
+    }
+
+    p = arr;   // pointer to first element
+
+    for (int i = 0; i < n; i++) {
+        sum += *(p + i);   // pointer arithmetic
+    }
+
+    printf("The sum of array is : %d\n", sum);
+
+    return 0;
+}
+
+23.Write a program in C to find the square of any number using the function. 
+Test Data :
+Input any number for square : 20
+Expected Output :
+           The square of 20 is : 400.00
+
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    char *p;
+    int length = 0;
+
+    printf("Input a string : ");
+    scanf("%s", str);
+
+    p = str;
+
+    while (*p != '\0') {
+        length++;
+        p++;
+    }
+
+    printf("The length of the given string %s is : %d\n", str, length);
+
+    return 0;
+}
+
+24.Write a program in C to check a given number is even or odd using the function.  
+        Test Data :
+        Input any number : 5
+       Expected Output :
+      The entered number is odd.  
+
+#include <stdio.h>
+
+int isEven(int n) {
+    return n % 2 == 0;
+}
+
+int main() {
+    int num;
+
+    printf("Input any number : ");
+    scanf("%d", &num);
+
+    if (isEven(num))
+        printf("The entered number is even.\n");
+    else
+        printf("The entered number is odd.\n");
+
+    return 0;
+}
+
+25.Write a program in C to get the largest element of an array using the function.  
+       Test Data :
+        Input the number of elements to be stored in the array :5
+       Input 5 elements in the array :
+       element - 0 : 1
+       element - 1 : 2
+       element - 2 : 3
+      element - 3 : 4
+      element - 4 : 5
+     Expected Output :
+     The largest element in the array is : 5 
+
+#include <stdio.h>
+
+int findLargest(int arr[], int n) {
+    int max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] > max)
+            max = arr[i];
+    }
+    return max;
+}
+
+int main() {
+    int n, arr[100];
+
+    printf("Input the number of elements to be stored in the array : ");
+    scanf("%d", &n);
+
+    printf("Input %d elements in the array :\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("element - %d : ", i);
+        scanf("%d", &arr[i]);
+    }
+
+    int largest = findLargest(arr, n);
+
+    printf("The largest element in the array is : %d\n", largest);
+
+    return 0;
+}
+
+26.Write a program to calculate Pow(x,n), Add(x,n), Sub(x,n), Mul(x,n), Div(x,n)? Get the input and choice from the user.
+Sample Input:
+X = 2
+N = 4
+Choice : 2
+Sample Output:
+Add(X,N) = 6
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double x, n;
+    int choice;
+
+    printf("X = ");
+    scanf("%lf", &x);
+
+    printf("N = ");
+    scanf("%lf", &n);
+
+    printf("\nChoose Operation:\n");
+    printf("1. Pow(X, N)\n");
+    printf("2. Add(X, N)\n");
+    printf("3. Sub(X, N)\n");
+    printf("4. Mul(X, N)\n");
+    printf("5. Div(X, N)\n");
+    printf("Choice : ");
+    scanf("%d", &choice);
+
+    switch (choice) {
+        case 1:
+            printf("Pow(X,N) = %.2lf\n", pow(x, n));
+            break;
+
+        case 2:
+            printf("Add(X,N) = %.2lf\n", x + n);
+            break;
+
+        case 3:
+            printf("Sub(X,N) = %.2lf\n", x - n);
+            break;
+
+        case 4:
+            printf("Mul(X,N) = %.2lf\n", x * n);
+            break;
+
+        case 5:
+            if (n == 0)
+
+27.Write a program to store information of n students ( Roll No, Name, Marks )  in structure and display it. 
+Sample Input :
+Enter No.Students: 1
+Enter student 1 Roll No.,  name, Marks: 2001, AAA, 98
+
+Sample Output: 
+Student 1 details:
+Roll no.: 2001
+Name: AAA
+Marks: 98
+
+#include <stdio.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    int marks;
+};
+
+int main() {
+    int n;
+
+    printf("Enter No. Students: ");
+    scanf("%d", &n);
+
+    struct Student s[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter student %d Roll No., name, Marks: ", i + 1);
+        scanf("%d %s %d", &s[i].roll, s[i].name, &s[i].marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nStudent %d details:\n", i + 1);
+        printf("Roll no.: %d\n", s[i].roll);
+        printf("Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    return 0;
+}
+
+28.Write a program to input and print student data using pointer object of structure.
+Sample Input :
+Enter No.Students: 1
+Enter student 1 Roll No.,  name, Marks: 2001, AAA, 98
+
+Sample Output: 
+Student 1 details:
+Roll no.: 2001
+Name: AAA
+Marks: 98
+
+#include <stdio.h>
+
+struct Student {
+    int roll;
+    char name[50];
+    int marks;
+};
+
+int main() {
+    int n;
+    printf("Enter No.Students: ");
+    scanf("%d", &n);
+
+    struct Student s[n];
+    struct Student *ptr = s;
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter student %d Roll No., name, Marks: ", i+1);
+        scanf("%d %s %d", &(ptr+i)->roll, (ptr+i)->name, &(ptr+i)->marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("Student %d details:\n", i+1);
+        printf("Roll no.: %d\n", (ptr+i)->roll);
+        printf("Name: %s\n", (ptr+i)->name);
+        printf("Marks: %d\n", (ptr+i)->marks);
+    }
+
+    return 0;
+}
+
+29.Write a C Program to  print the book details( Title , author, Subject,bookid - s structure member) using structures as Function Arguments
+Sample input:
+Enter the number of books: 1
+Enter the book 1 title : C Programming
+Enter the book 1 Author:  Nuha Al
+Enter the Book 1 subject : C Programming Tutorial
+Enter the Book 1 book_id : 6495407
+
+Sample output:
+Book 1 title : C Programming
+Book 1 author : Nuha Ali
+Book 1 subject : C Programming Tutorial
+Book 1 book_id : 6495407
+
+#include <stdio.h>
+
+struct Book {
+    char title[100];
+    char author[100];
+    char subject[200];
+    int book_id;
+};
+
+void display(struct Book b, int index) {
+    printf("Book %d title : %s\n", index, b.title);
+    printf("Book %d author : %s\n", index, b.author);
+    printf("Book %d subject : %s\n", index, b.subject);
+    printf("Book %d book_id : %d\n", index, b.book_id);
+}
+
+int main() {
+    int n;
+    struct Book b[100];
+
+    printf("Enter the number of books: ");
+    scanf("%d", &n);
+
+    for(int i = 0; i < n; i++) {
+        printf("Enter the book %d title : ", i + 1);
+        fflush(stdin);
+        fgets(b[i].title, sizeof(b[i].title), stdin);
+        if(b[i].title[0] == '\n') fgets(b[i].title, sizeof(b[i].title), stdin);
+
+        printf("Enter the book %d Author:  ", i + 1);
+        fgets(b[i].author, sizeof(b[i].author), stdin);
+
+        printf("Enter the Book %d subject : ", i + 1);
+        fgets(b[i].subject, sizeof(b[i].subject), stdin);
+
+        printf("Enter the Book %d book_id : ", i + 1);
+        scanf("%d", &b[i].book_id);
+        getchar(); 
+    }
+
+    for(int i = 0; i < n; i++) {
+        display(b[i], i + 1);
+    }
+
+    return 0;
+}
+
+30.Write a C Program to Calculate Total and Percentage marks of a student using structure. 
+Input: 
+Enter RollNo,: 12
+ Name :  rama 
+ three sub marks 30 40 50
+
+ Output: 
+rollno=12 
+Name=rama 
+m1=30 m2=40 m3=50 total=120 per=40.000000
+
+#include <stdio.h>
+
+struct Student {
+    int rollno;
+    char name[50];
+    int m1, m2, m3;
+};
+
+int main() {
+    struct Student s;
+    int total;
+    float percentage;
+
+    printf("Enter RollNo: ");
+    scanf("%d", &s.rollno);
+
+    printf("Name: ");
+    scanf("%s", s.name);
+
+    printf("Enter three sub marks: ");
+    scanf("%d %d %d", &s.m1, &s.m2, &s.m3);
+
+    total = s.m1 + s.m2 + s.m3;
+    percentage = total / 3.0;
+
+    printf("rollno=%d\n", s.rollno);
+    printf("Name=%s\n", s.name);
+    printf("m1=%d m2=%d m3=%d total=%d per=
+
+31.Write a program to store information of n students ( Roll No, Name, Marks )  in Union and display it. 
+Sample Input :
+Enter No.Students: 1
+Enter student 1 Roll No.,  name, Marks: 2001, AAA, 98
+
+Sample Output: 
+Student 1 details:
+Roll no.: 2001
+Name: AAA
+Marks: 98
+
+#include <stdio.h>
+
+union Student {
+    int rollno;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    int n;
+    printf("Enter No.Students: ");
+    scanf("%d", &n);
+
+    union Student s[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter student %d Roll No., name, Marks: ", i + 1);
+        
+        // Roll No
+        scanf("%d", &s[i].rollno);
+
+        // Name
+        scanf("%s", s[i].name);
+
+        // Marks
+        scanf("%f", &s[i].marks);
+
+        printf("\nStudent %d details:\n", i + 1);
+        printf("Roll no.: %d\n", s[i].rollno);
+        printf("Name: %s\n", s[i].name);
+        printf("Marks: %.0f\n\n", s[i].marks);
+    }
+
+    return 0;
+}
+
+32.Write a C program that uses functions and structures to perform the addition of complex numbers 
+Input:
+Enter First complex number: 
+"enter real part of complex number: 2
+enter Imaginary part of complex number:3
+Enter Second  complex number: 
+"enter real part of complex number: 4
+enter Imaginary part of complex number:5
+Output:
+Addition of complex number : 
+Real part of addition : 6
+Imaginary part of addition : 8
+
+#include <stdio.h>
+
+struct Complex {
+    int real;
+    int imag;
+};
+
+struct Complex add(struct Complex c1, struct Complex c2) {
+    struct Complex sum;
+    sum.real = c1.real + c2.real;
+    sum.imag = c2.imag + c1.imag;
+    return sum;
+}
+
+int main() {
+    struct Complex c1, c2, result;
+
+    printf("Enter First complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c1.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c1.imag);
+
+    printf("\nEnter Second complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c2.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c2.imag);
+
+    result = add(c1, c2);
+
+    printf("\nAddition of complex number :\n");
+    printf("Real part of addition : %d\n", result.real);
+    printf("Imaginary part of addition : %d\n", result.imag);
+
+    return 0;
+}
+
+33.Write a program to display information of n students ( Roll No, Name, Marks )  using Union  
+Sample Input :
+Enter No.Students: 1
+Enter student 1 Roll No.,  name, Marks: 2001, AAA, 98
+
+Sample Output: 
+Student 1 details:
+Roll no.: 2001
+Name: AAA
+Marks: 98
+
+#include <stdio.h>
+#include <string.h>
+
+union Info {
+    int rollno;
+    char name[50];
+    int marks;
+};
+
+struct Student {
+    union Info data;
+    int rollno;
+    char name[50];
+    int marks;
+};
+
+int main() {
+    int n;
+    printf("Enter No.Students: ");
+    scanf("%d", &n);
+
+    struct Student s[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("Enter student %d Roll No., name, Marks: ", i + 1);
+        scanf("%d %s %d", &s[i].rollno, s[i].name, &s[i].marks);
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nStudent %d details:\n", i + 1);
+        printf("Roll no.: %d\n", s[i].rollno);
+        printf("Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    return 0;
+}
+
+34.Write a C program that uses functions and structures to perform the Subtracting complex numbers
+Enter First complex number: 
+"enter real part of complex number: 2
+enter Imaginary part of complex number:3
+
+Enter Second  complex number: 
+"enter real part of complex number: 4
+enter Imaginary part of complex number:5
+
+Output:
+Subtraction  of complex number : 
+Real part of Subtraction  : -2
+Imaginary part of Subtraction: -2
+
+#include <stdio.h>
+
+struct Complex {
+    int real;
+    int imag;
+};
+
+struct Complex subtract(struct Complex c1, struct Complex c2) {
+    struct Complex result;
+    result.real = c1.real - c2.real;
+    result.imag = c1.imag - c2.imag;
+    return result;
+}
+
+int main() {
+    struct Complex c1, c2, c3;
+
+    printf("Enter First complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c1.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c1.imag);
+
+    printf("\nEnter Second complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c2.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c2.imag);
+
+    c3 = subtract(c1, c2);
+
+    printf("\nSubtraction of complex number :\n");
+    printf("Real part of Subtraction : %d\n", c3.real);
+    printf("Imaginary part of Subtraction : %d\n", c3.imag);
+
+    return 0;
+}
+
+35.Write a C program that uses functions and structures to perform the following operations: 
+ i)  Multiplication of two complex numbers
+
+Enter First complex number: 
+"enter real part of complex number: 2
+enter Imaginary part of complex number:3
+
+Enter Second  complex number: 
+"enter real part of complex number: 4
+enter Imaginary part of complex number:5
+
+#include <stdio.h>
+
+struct Complex {
+    int real;
+    int imag;
+};
+
+struct Complex multiply(struct Complex c1, struct Complex c2) {
+    struct Complex result;
+
+    result.real = (c1.real * c2.real) - (c1.imag * c2.imag);
+    result.imag = (c1.real * c2.imag) + (c1.imag * c2.real);
+
+    return result;
+}
+
+int main() {
+    struct Complex c1, c2, res;
+
+    printf("Enter First complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c1.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c1.imag);
+
+    printf("\nEnter Second complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%d", &c2.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%d", &c2.imag);
+
+    res = multiply(c1, c2);
+
+    printf("\nMultiplication of complex number :\n");
+    printf("Real part of Multiplication : %d\n", res.real);
+    printf("Imaginary part of Multiplication : %d\n", res.imag);
+
+    return 0;
+}
+
+36.Write a C program that uses functions and structures to perform the following operations:  .  Division of two complex numbers
+
+Enter First complex number: 
+"enter real part of complex number: 2
+enter Imaginary part of complex number:3
+
+#include <stdio.h>
+
+struct Complex {
+    float real;
+    float imag;
+};
+
+struct Complex divide(struct Complex c1, struct Complex c2) {
+    struct Complex result;
+    float denom = c2.real * c2.real + c2.imag * c2.imag;
+
+    result.real = (c1.real * c2.real + c1.imag * c2.imag) / denom;
+    result.imag = (c1.imag * c2.real - c1.real * c2.imag) / denom;
+
+    return result;
+}
+
+int main() {
+    struct Complex c1, c2, result;
+
+    printf("Enter First complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%f", &c1.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%f", &c1.imag);
+
+    printf("\nEnter Second complex number:\n");
+    printf("enter real part of complex number: ");
+    scanf("%f", &c2.real);
+    printf("enter Imaginary part of complex number: ");
+    scanf("%f", &c2.imag);
+
+    result = divide(c1, c2);
+
+    printf("\nDivision of complex number:\n");
+    printf("Real part of Division: %.2f\n", result.real);
+    printf("Imaginary part of Division: %.2f\n", result.imag);
+
+    return 0;
+}
+
+37.Write a program to read name and roll number of n number of students from user and store them in a file. 
+Sample input
+Enter the roll number: 101
+Enter the name :aaaa
+Sample Output:
+(File Name Student.txt ) 
+101
+Aaaa
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int n, roll;
+    char name[50];
+
+    fp = fopen("Student.txt", "w");  // open file for writing
+
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        printf("Enter the roll number: ");
+        scanf("%d", &roll);
+
+        printf("Enter the name: ");
+        scanf("%s", name);
+
+        // Write to file
+        fprintf(fp, "%d\n", roll);
+        fprintf(fp, "%s\n", name);
+    }
+
+    fclose(fp);
+
+    printf("Data successfully stored in Student.txt\n");
+
+    return 0;
+}
+
+38.Write a C program to display the contents of a file. 
+
+Enter the file name :sample.txt 
+
+Output: 
+this is myPractice Program 
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char filename[50];
+    char ch;
+
+    printf("Enter the file name : ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "r");
+
+    if (fp == NULL) {
+        printf("File does not exist or cannot be opened.\n");
+        return 0;
+    }
+
+    printf("\nOutput:\n");
+
+    while ((ch = fgetc(fp)) != EOF) {
+        putchar(ch);
+    }
+
+    fclose(fp);
+    return 0;
+}
+
+39.Write a C program to copy the contents of one file to another. 
+
+INPUT: a.txt 
+
+OUTPUT: 57 bytes copied from ‘a.txt’ to ‘b.txt’ 
+2 files closed 
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp1, *fp2;
+    char source[50], target[50];
+    char ch;
+    int count = 0;
+
+    printf("Enter the source file name: ");
+    scanf("%s", source);
+
+    printf("Enter the target file name: ");
+    scanf("%s", target);
+
+    fp1 = fopen(source, "r");
+    if (fp1 == NULL) {
+        printf("Unable to open source file.\n");
+        return 0;
+    }
+
+    fp2 = fopen(target, "w");
+    if (fp2 == NULL) {
+        printf("Unable to open target file.\n");
+        fclose(fp1);
+        return 0;
+    }
+
+    while ((ch = fgetc(fp1)) != EOF) {
+        fputc(ch, fp2);
+        count++;
+    }
+
+    printf("%d bytes copied from '%s' to '%s'\n", count, source, target);
+    printf("2 files closed\n");
+
+    fclose(fp1);
+    fclose(fp2);
+
+    return 0;
+}
+
+40.Write a C program to merge two files into a third file.
+
+Enter first file name : a.txt
+Enter second file name:b.txt
+Enter destination file name: c.txt
+
+Output:
+File Merging Sucessfull
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int n, roll;
+    char name[50];
+
+    fp = fopen("student.txt", "w");
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        printf("Enter the roll number: ");
+        scanf("%d", &roll);
+
+        printf("Enter the name: ");
+        scanf("%s", name);
+
+        fprintf(fp, "%d\n%s\n", roll, name);
+    }
+
+    fclose(fp);
+    printf("Data stored in file student.txt\n");
+
+    return 0;
+}
+
+41.Write a C program to reverse the first n characters in a file by specifying the file name and n on the command line
+Input: source.c 
+this is source 
+Ouput:
+ source.c 
+this is source ecruos si siht 
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(int argc, char *argv[])
+{
+    FILE *fp;
+    char *buffer;
+    long n, file_size;
+
+    if (argc != 3) {
+        printf("Usage: %s <filename> <n>\n", argv[0]);
+        return 1;
+    }
+
+    n = atoi(argv[2]);
+
+    fp = fopen(argv[1], "r");
+    if (fp == NULL) {
+        printf("Cannot open file.\n");
+        return 1;
+    }
+
+    // Get file size
+    fseek(fp, 0, SEEK_END);
+    file_size = ftell(fp);
+    rewind(fp);
+
+    if (n > file_size)
+        n = file_size;
+
+    // Allocate memory
+    buffer = (char *)malloc(file_size + 1);
+    fread(buffer, 1, file_size, fp);
+    buffer[file_size] = '\0';
+    fclose(fp);
+
+    // Reverse first n characters
+    for (int i = 0, j = n - 1; i < j; i++, j--) {
+        char temp = buffer[i];
+        buffer[i] = buffer[j];
+        buffer[j] = temp;
+    }
+
+    // Print output
+    printf("%s\n", argv[1]);
+    printf("%s\n", buffer);
+
+    free(buffer);
+    return 0;
+}
+
+42.Write a C program to handle the situation where the file required to be read is not available in the store.
+Input:
+Enter Name of file to open for reading: text.txt
+Output:
+The file is not found.
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int roll, n, i;
+    char name[50];
+
+    fp = fopen("Student.txt", "w");
+    if (fp == NULL) {
+        printf("Error opening file!");
+        return 1;
+    }
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        printf("Enter the roll number: ");
+        scanf("%d", &roll);
+        printf("Enter the name: ");
+        scanf("%s", name);
+
+        fprintf(fp, "%d\n%s\n", roll, name);
+    }
+
+    fclose(fp);
+    printf("Data written to Student.txt\n");
+    return 0;
+}
+
+43.File Manipulation - Open a file using the function fopen() and store the reference of the file in a FILE pointer. Read contents of the file using any of these functions fgetc(), fgets(), fscanf(), or fread(). File close the file using the function fclose().- Write a program in C to implement the sequence of operations defined as above.
+Input:
+Enter name of file to open: text.txt
+Enter the text: This is a test text.
+Output:
+The file is successfully opened.
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *fp;
+    char filename[50];
+    char text[200];
+
+    // Input filename
+    printf("Enter name of file to open: ");
+    scanf("%s", filename);
+
+    // Open file for writing
+    fp = fopen(filename, "w");
+    if (fp == NULL) {
+        printf("Unable to open the file.\n");
+        exit(1);
+    }
+    printf("Enter the text: ");
+    getchar(); // clear newline
+    fgets(text, sizeof(text), stdin);
+
+    // Write to file
+    fputs(text, fp);
+    fclose(fp);
+
+    printf("The file is successfully opened.\n");
+
+    return 0;
+}
+
+44.Write a C program to read entire contents from afile and print the contents in to the screen.
+Input:
+Enter the name of file for reading: firsttest.txt
+Output:
+There is everything inside you expected to be in this file.
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char filename[50];
+    char ch;
+
+    printf("Enter the name of file for reading: ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "r");
+
+    if (fp == NULL) {
+        printf("File not found or unable to open the file.\n");
+        return 0;
+    }
+
+    printf("\n");
+
+    while ((ch = fgetc(fp)) != EOF) {
+        putchar(ch);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
+
+45.Write a C program to read contents from the keyboard and write it into the file.
+Input:
+Enter text to input: This is a test information for checking to be displayed.
+Output:
+Information written on Screen:
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char text[500];
+
+    fp = fopen("output.txt", "w");
+    if(fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    printf("Enter text to input: ");
+    fgets(text, sizeof(text), stdin);
+
+    fprintf(fp, "%s", text);
+    fclose(fp);
+
+    printf("\nInformation written on Screen:\n%s", text);
+
+    return 0;
+}
+
+46.Write a C program to read the content from the keyboard and append the content in to the existing file.
+Input:
+Enter the name of file for reading: test1.txt
+Enter number to append: 66 77 88 99 
+Output:
+11  22  33  44  55  
+66  77  88  99
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *fp;
+    char filename[50];
+    int n, num;
+
+    printf("Enter the name of file for reading: ");
+    scanf("%s", filename);
+
+    fp = fopen(filename, "a");   // Open file in append mode
+
+    if (fp == NULL) {
+        printf("Unable to open the file.\n");
+        exit(1);
+    }
+
+    printf("Enter number to append: ");
+    
+    // Append until user stops input (example uses 4 numbers like the sample)
+    while (scanf("%d", &num) == 1) {
+        fprintf(fp, "%d  ", num);
+        if (getchar() == '\n') break;  // Stop on newline
+    }
+
+    fclose(fp);
+
+    printf("Content successfully appended.\n");
+
+    return 0;
+}
+
+
+
+
